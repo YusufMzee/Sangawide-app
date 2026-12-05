@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Favicon & app icons – Sangawide logo -->
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+    <!-- PWA / install hints -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Sangawide" />
+    <meta name="application-name" content="Sangawide" />
+    <title>Sangawide – Yusuf Mzee</title>
+    <!-- Inline splash screen styles -->
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        gap: 20px;
+        transition: opacity 0.4s ease;
+      }
+      #splash.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #splash img {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+      }
+      #splash-title {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        color: #1e40af;
+        letter-spacing: 0.05em;
+      }
+      #splash-sub {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+        color: #6b7280;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-top: -12px;
+      }
+      #splash-dot {
+        width: 40px;
+        height: 4px;
+        border-radius: 2px;
+        background: #2563eb;
+        animation: pulse 1.2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scaleX(1); }
+        50% { opacity: 0.4; transform: scaleX(0.6); }
+      }
+    </style>
+    <!-- Service worker -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js');
+        });
+      }
+    </script>
+    <meta name="description" content="Access past examination papers from all faculties and departments at Mzuzu University.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sangawide">
+    <meta property="og:title" content="Sangawide – Mzuzu University Examination Papers">
+    <meta property="og:description" content="Access past examination papers from all faculties and departments at Mzuzu University.">
+    <meta property="og:image" content="/Screenshot_20261005_053235_Chrome.jpg">
+    <meta property="og:image:alt" content="Sangawide – Green Intellectual">
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="2340">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sangawide – Mzuzu University Examination Papers">
+    <meta name="twitter:description" content="Access past examination papers from all faculties and departments at Mzuzu University.">
+    <meta name="twitter:image" content="/Screenshot_20261005_053235_Chrome.jpg">
+    <meta name="twitter:image:alt" content="Sangawide – Green Intellectual">
+</head>
+  <body>
+    <!-- Splash screen shown while JS loads -->
+    <div id="splash">
+      <img src="/icon.png" alt="Sangawide" />
+      <div id="splash-title">SANGAWIDE</div>
+      <div id="splash-sub">Green Intellectual</div>
+      <div id="splash-dot"></div>
+    </div>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- Hide splash after 3 seconds -->
+    <script>
+      var splash = document.getElementById('splash');
+      setTimeout(function () {
+        if (splash) {
+          splash.classList.add('hidden');
+          setTimeout(function () { splash.remove(); }, 450);
+        }
+      }, 3000);
+    </script>
+  </body>
+</html>
